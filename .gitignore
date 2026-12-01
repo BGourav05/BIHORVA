@@ -1,0 +1,59 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Testing and coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+# Temporary and log files
+*.tmp
+*.temp
+*.bak
+*.log
+logs/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+data/database/*.db
+
+# Datasets (raw and processed)
+data/raw/*
+data/processed/*
+
+# Trained model artifacts and large generated outputs
+models/*.joblib
+models/*.pkl
+models/*.h5
+models/*.onnx
+reports/figures/*
+reports/evaluation/*

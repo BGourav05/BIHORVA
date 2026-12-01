@@ -1,0 +1,59 @@
+project:
+  name: "BIHORVA"
+  title: "Intelligent Industrial Operations & Predictive Maintenance Platform"
+  founder: "Bihar Gourav"
+  version: "0.1.0"
+  random_state: 42
+
+paths:
+  raw_data_dir: "data/raw"
+  raw_dataset_file: "data/raw/ai4i2020.csv"
+  processed_data_dir: "data/processed"
+  processed_dataset_file: "data/processed/engineered_features.parquet"
+  database_path: "data/database/bihorva.db"
+  models_dir: "models"
+  failure_model_path: "models/xgboost_failure_model.joblib"
+  anomaly_model_path: "models/isolation_forest_model.joblib"
+  scaler_path: "models/feature_scaler.joblib"
+  reports_figures_dir: "reports/figures"
+  reports_evaluation_dir: "reports/evaluation"
+
+dataset:
+  target_column: "Machine failure"
+  id_columns:
+    - "UDI"
+    - "Product ID"
+  categorical_columns:
+    - "Type"
+  sensor_columns:
+    - "Air temperature [K]"
+    - "Process temperature [K]"
+    - "Rotational speed [rpm]"
+    - "Torque [Nm]"
+    - "Tool wear [min]"
+  # CRITICAL: Failure subtype flags cause target leakage if used to predict Machine failure.
+  excluded_leakage_columns:
+    - "TWF"
+    - "HDF"
+    - "PWF"
+    - "OSF"
+    - "RNF"
+
+training:
+  test_size: 0.2
+  stratify: true
+  xgboost:
+    n_estimators: 200
+    max_depth: 5
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    eval_metric: "logloss"
+  isolation_forest:
+    n_estimators: 150
+    contamination: 0.035
+    max_samples: "auto"
+
+dashboard:
+  high_risk_threshold: 0.70
+  medium_risk_threshold: 0.40
