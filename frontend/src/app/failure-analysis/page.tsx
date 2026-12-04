@@ -8,10 +8,12 @@ import {
   ShapContributionChart,
 } from "@/components/DataCharts";
 import { ErrorPanel, MetricCard } from "@/components/MetricCard";
+import { MaintenanceReport } from "@/components/MaintenanceReport";
 import {
   explainMachinePrediction,
   predictMachineHealth,
 } from "@/lib/api";
+import { createReportId } from "@/lib/maintenance-report";
 import type {
   ExplainPredictionResponse,
   PredictionResponse,
@@ -67,6 +69,11 @@ export default function FailureAnalysisPage() {
   const [prediction, setPrediction] = useState<PredictionResponse | null>(null);
   const [explanation, setExplanation] =
     useState<ExplainPredictionResponse | null>(null);
+  const [reportContext, setReportContext] = useState<{
+    inputs: SensorInputPayload;
+    reportId: string;
+    generatedAt: string;
+  } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -135,6 +142,11 @@ export default function FailureAnalysisPage() {
       ]);
       setPrediction(predRes);
       setExplanation(explainRes);
+      setReportContext({
+        inputs: payload,
+        reportId: createReportId(),
+        generatedAt: new Date().toISOString(),
+      });
     } catch (apiErr) {
       setError(
         apiErr instanceof Error
@@ -430,6 +442,16 @@ export default function FailureAnalysisPage() {
           )}
         </section>
       </div>
+
+      {prediction && reportContext && (
+        <MaintenanceReport
+          inputs={reportContext.inputs}
+          prediction={prediction}
+          explanation={explanation}
+          reportId={reportContext.reportId}
+          generatedAt={reportContext.generatedAt}
+        />
+      )}
     </AppShell>
   );
 }
