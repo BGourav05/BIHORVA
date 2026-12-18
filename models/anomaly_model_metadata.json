@@ -1,0 +1,22 @@
+{
+  "model_type": "IsolationForest",
+  "selected_experiment": "experiment_b_engineered_features",
+  "selection_rule": "Experiment B selected a priori; test metrics not used for selection.",
+  "features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "temp_diff",
+    "mechanical_power_kw",
+    "torque_wear_interaction",
+    "wear_per_torque"
+  ],
+  "training_population": "Normal training observations only",
+  "contamination": "auto",
+  "random_state": 42,
+  "score_convention": "Higher negative decision_function = more anomalous",
+  "anomaly_label": "Anomaly flag is not a confirmed machine failure",
+  "model_path": "models/isolation_forest_model.joblib"
+}

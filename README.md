@@ -8,7 +8,7 @@ The current web application uses a **Next.js frontend** connected to a **FastAPI
 
 ## Architecture
 
-- **Frontend:** Next.js 16, React 19, TypeScript, and Tailwind CSS. Its dashboard, machine health, failure analysis, anomaly detection, and explainability views are under `frontend/src/app/`.
+- **Frontend:** Next.js 16, React 19, TypeScript, and Tailwind CSS. Its dashboard, machine health, failure analysis, anomaly detection, and explainability views are under `frontend/src/app/`. The interface supports light, dark, and system themes.
 - **Backend:** FastAPI and Pydantic, served with Uvicorn from `api/main.py`. The frontend calls the API through `frontend/src/lib/api.ts`.
 - **Data and models:** Pandas/NumPy load and process the dataset; scikit-learn, XGBoost, and SHAP provide the model and explanation workflows. Joblib model artifacts and evaluation reports are stored under `models/` and `reports/`.
 - **Older UI:** `app/` contains the earlier Streamlit interface; the current web UI is the Next.js application.
@@ -24,7 +24,7 @@ The project uses the **UCI AI4I 2020 Predictive Maintenance** dataset: 10,000 ro
 
 The five sensor inputs are air temperature [K], process temperature [K], rotational speed [rpm], torque [Nm], and tool wear [min]. The failure-subtype flags `TWF`, `HDF`, `PWF`, `OSF`, and `RNF`, along with identifiers and product type, are excluded from model inputs to prevent leakage.
 
-The dataset is synthetic and is not a continuous industrial sensor stream. See [docs/dataset_description.md](docs/dataset_description.md) for the dataset notes.
+The dataset is synthetic and is not a continuous industrial sensor stream. See [docs/dataset_description.md](docs/dataset_description.md) for dataset notes.
 
 ## Feature Engineering
 
@@ -41,7 +41,7 @@ The selected Experiment B model therefore uses nine features. Feature generation
 
 ## Failure Prediction and Evaluation
 
-Logistic Regression, Random Forest, and XGBoost were compared on the stratified 80/20 split (8,000 training rows and 2,000 held-out test rows; random state 42). Model selection uses **5-fold Stratified CV PR-AUC (Average Precision) on the training split only**. The held-out test scores are reported for evaluation and are not used to select the model.
+Logistic Regression, Random Forest, and XGBoost were compared on the stratified 80/20 split (8,000 training rows and 2,000 held-out test rows; random state 42). Model selection uses **5-fold Stratified CV PR-AUC (Average Precision) on the training split only**. Held-out test scores are reported for evaluation and are not used to select the model.
 
 **Selected failure model: Experiment B Random Forest.** Its training 5-fold CV PR-AUC was 0.8693, the highest among the candidates. The validation-selected classification threshold is 0.60.
 
@@ -56,7 +56,7 @@ XGBoost achieved the higher held-out test PR-AUC, but was **not selected**: the 
 ## Anomaly Detection and Explainability
 
 - **Anomaly detection:** An Isolation Forest pipeline with standardization is trained on normal training observations only. Experiment B (nine features) is the pre-selected configuration; the model uses 200 trees, `contamination="auto"`, and random state 42. On the held-out test set it achieved a 0.8235 failure-detection rate, 0.2443 false-alarm rate, and 0.8854 ROC-AUC. An anomaly flag indicates an unusual sensor pattern, not a confirmed machine failure.
-- **Explainability:** SHAP `TreeExplainer` provides per-prediction feature contributions for the selected Random Forest. The API also returns global Random Forest feature importances and can serve the generated SHAP summary and waterfall plots.
+- **Explainability:** SHAP `TreeExplainer` provides per-prediction feature contributions for the selected Random Forest. The API also returns global Random Forest feature importances and can serve generated SHAP summary and waterfall plots.
 
 ## API
 
@@ -149,19 +149,16 @@ BIHORVA/
 │   │   │                        # anomaly-detection, explainable-ai
 │   │   ├── components/
 │   │   └── lib/                 # API client and TypeScript types
+│   ├── public/                  # UI assets, including the industrial hero
 │   ├── .env.example
 │   ├── package.json
 │   └── package-lock.json
 ├── models/                      # Trained model binaries and metadata
 ├── notebooks/
-│   ├── 01_eda_sensor_analysis.ipynb
-│   ├── 02_feature_engineering_experiments.ipynb
-│   └── 03_model_and_shap_prototyping.ipynb
 ├── reports/
 │   ├── evaluation/
 │   └── figures/
 ├── scripts/
-│   └── train_models.py
 ├── src/
 │   ├── analysis/                # EDA and monitoring statistics
 │   ├── data/

@@ -1,0 +1,24 @@
+{
+  "selection_criterion": "Highest 5-fold Stratified CV PR-AUC (Average Precision) on training split only",
+  "selected_experiment": "experiment_b_engineered_features",
+  "selected_model": "random_forest",
+  "features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "temp_diff",
+    "mechanical_power_kw",
+    "torque_wear_interaction",
+    "wear_per_torque"
+  ],
+  "validation_best_f1_threshold": 0.6,
+  "oof_cv_pr_auc": 0.8692544796702939,
+  "test_pr_auc": 0.8416428333928212,
+  "test_roc_auc": 0.9720915540129096,
+  "test_f1_default_0_5": 0.8421052631578947,
+  "test_f1_at_val_threshold": 0.84375,
+  "source_artifact_path": "/home/bihar/projects/BIHORVA/models/exp_b_random_forest.joblib",
+  "best_model_path": "/home/bihar/projects/BIHORVA/models/best_failure_model.joblib"
+}

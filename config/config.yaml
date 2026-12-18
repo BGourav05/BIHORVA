@@ -9,7 +9,7 @@ paths:
   raw_data_dir: "data/raw"
   raw_dataset_file: "data/raw/ai4i2020.csv"
   processed_data_dir: "data/processed"
-  processed_dataset_file: "data/processed/cleaned_features.parquet"
+  processed_dataset_file: "data/processed/engineered_features.parquet"
   database_path: "data/database/bihorva.db"
   models_dir: "models"
   failure_model_path: "models/xgboost_failure_model.joblib"
