@@ -1,0 +1,87 @@
+{
+  "split_summary": {
+    "train_records": 8000,
+    "test_records": 2000,
+    "train_normal_records": 7729,
+    "train_failure_records": 271,
+    "test_failure_records": 68
+  },
+  "experiments": {
+    "experiment_a_raw_sensors": {
+      "experiment": "experiment_a_raw_sensors",
+      "num_features": 5,
+      "features": [
+        "Air temperature [K]",
+        "Process temperature [K]",
+        "Rotational speed [rpm]",
+        "Torque [Nm]",
+        "Tool wear [min]"
+      ],
+      "normal_training_records": 7729,
+      "test_records": 2000,
+      "failure_detection_rate": 0.7941176470588235,
+      "false_alarm_rate": 0.2349896480331263,
+      "precision": 0.1062992125984252,
+      "pr_auc": 0.15839308695068943,
+      "roc_auc": 0.8506957130678359,
+      "confusion_matrix": {
+        "tn": 1478,
+        "fp": 454,
+        "fn": 14,
+        "tp": 54
+      },
+      "model_path": "models/exp_a_isolation_forest.joblib"
+    },
+    "experiment_b_engineered_features": {
+      "experiment": "experiment_b_engineered_features",
+      "num_features": 9,
+      "features": [
+        "Air temperature [K]",
+        "Process temperature [K]",
+        "Rotational speed [rpm]",
+        "Torque [Nm]",
+        "Tool wear [min]",
+        "temp_diff",
+        "mechanical_power_kw",
+        "torque_wear_interaction",
+        "wear_per_torque"
+      ],
+      "normal_training_records": 7729,
+      "test_records": 2000,
+      "failure_detection_rate": 0.8235294117647058,
+      "false_alarm_rate": 0.2443064182194617,
+      "precision": 0.10606060606060606,
+      "pr_auc": 0.2629701061998024,
+      "roc_auc": 0.8853900255754475,
+      "confusion_matrix": {
+        "tn": 1460,
+        "fp": 472,
+        "fn": 12,
+        "tp": 56
+      },
+      "model_path": "models/exp_b_isolation_forest.joblib"
+    }
+  },
+  "selected_model": {
+    "model_type": "IsolationForest",
+    "selected_experiment": "experiment_b_engineered_features",
+    "selection_rule": "Experiment B selected a priori; test metrics not used for selection.",
+    "features": [
+      "Air temperature [K]",
+      "Process temperature [K]",
+      "Rotational speed [rpm]",
+      "Torque [Nm]",
+      "Tool wear [min]",
+      "temp_diff",
+      "mechanical_power_kw",
+      "torque_wear_interaction",
+      "wear_per_torque"
+    ],
+    "training_population": "Normal training observations only",
+    "contamination": "auto",
+    "random_state": 42,
+    "score_convention": "Higher negative decision_function = more anomalous",
+    "anomaly_label": "Anomaly flag is not a confirmed machine failure",
+    "model_path": "models/isolation_forest_model.joblib"
+  }
+}
