@@ -1,0 +1,25 @@
+# Data Science
+numpy
+pandas
+scipy
+pyarrow
+
+# Data Visualization
+matplotlib
+seaborn
+plotly
+
+# Machine Learning
+scikit-learn
+xgboost
+joblib
+shap
+
+# Dashboard
+streamlit
+
+# Configuration
+pyyaml
+
+# Testing
+pytest
